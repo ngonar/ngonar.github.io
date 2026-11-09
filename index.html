@@ -210,8 +210,8 @@
 <a class="font-label-md text-on-surface-variant hover:text-primary transition-all duration-300 ease-in-out hover:drop-shadow-[0_0_5px_rgba(0,230,57,0.5)]" href="https://www.youtube.com/@juruketik4804" target="_blank" rel="noopener noreferrer">YOUTUBE</a>
 </div>
 <div class="flex items-center gap-4">
-<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-all">terminal</span>
-<button class="bg-primary-container text-on-primary px-6 py-2 font-label-md font-bold hover:drop-shadow-[0_0_10px_rgba(0,255,65,0.6)] transition-all">LOGIN</button>
+<span id="terminal-icon-btn" onclick="openTunnelTerminal()" class="material-symbols-outlined cursor-pointer hover:text-primary transition-all" title="Launch 3D ASCII Terminal">terminal</span>
+<button id="login-btn" onclick="openTunnelTerminal()" class="bg-primary-container text-on-primary px-6 py-2 font-label-md font-bold hover:drop-shadow-[0_0_10px_rgba(0,255,65,0.6)] transition-all">LOGIN</button>
 </div>
 </nav>
 <main class="pt-24 pb-12">
@@ -404,10 +404,14 @@
 <div class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-primary-container"></div>
 <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-primary-container"></div>
 <h2 class="font-headline-xl text-primary-container mb-6 uppercase">Ready to enter the stream?</h2>
-<p class="font-body-lg text-on-surface-variant mb-10">Connect with our architects today to begin the transformation of your digital presence.</p>
+<p class="font-body-lg text-on-surface-variant mb-6">Connect with our architects today to begin the transformation of your digital presence.</p>
+<div class="mb-8 font-label-md text-secondary space-y-1">
+<p>CONTACT_ARCHITECT: <span class="text-primary-container font-bold">Iwan Saputra</span></p>
+<p>TERMINAL_EMAIL: <a href="mailto:iwan@ngonaro.id" class="text-primary-container underline hover:text-primary">iwan@ngonaro.id</a></p>
+</div>
 <div class="flex flex-col sm:flex-row gap-4 justify-center">
 <input class="bg-black border border-outline-variant text-secondary px-6 py-4 font-label-md focus:border-secondary focus:ring-0 focus:outline-none min-w-[300px]" placeholder="Enter_Terminal_Email..." type="email"/>
-<button class="btn-primary px-8 py-4 font-headline-md tracking-tighter">SUBMIT_REQUEST</button>
+<a href="mailto:iwan@ngonaro.id" class="btn-primary px-8 py-4 font-headline-md tracking-tighter inline-block">SUBMIT_REQUEST</a>
 </div>
 </div>
 </section>
@@ -416,10 +420,10 @@
 <footer class="w-full py-12 px-12 bg-surface-container-lowest border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-6">
 <div class="flex flex-col items-center md:items-start gap-2">
 <span class="font-headline-md text-secondary">NGONAROID</span>
-<p class="font-label-sm text-outline uppercase tracking-wider">SYSTEM_USER@NGONAROID:~$ ALL_RIGHTS_RESERVED_2024</p>
+<p class="font-label-sm text-outline uppercase tracking-wider">IWAN SAPUTRA (<a href="mailto:iwan@ngonaro.id" class="text-secondary hover:underline lowercase">iwan@ngonaro.id</a>) // ALL_RIGHTS_RESERVED_2024</p>
 </div>
 <div class="flex flex-wrap justify-center gap-8 md:gap-12">
-<a class="font-label-sm text-outline hover:text-primary transition-colors duration-150 uppercase tracking-tighter" href="#">ST_CONNECT</a>
+<a class="font-label-sm text-outline hover:text-primary transition-colors duration-150 uppercase tracking-tighter" href="mailto:iwan@ngonaro.id">ST_CONNECT</a>
 <a class="font-label-sm text-outline hover:text-primary transition-colors duration-150 uppercase tracking-tighter" href="echo8583-privacy.html">ECHO_8583_PRIVACY</a>
 <a class="font-label-sm text-outline hover:text-primary transition-colors duration-150 uppercase tracking-tighter" href="ngata-privacy.html">NGATA_PRIVACY</a>
 <a class="font-label-sm text-outline hover:text-primary transition-colors duration-150 uppercase tracking-tighter" href="#">SYS_LOGS</a>
@@ -485,4 +489,334 @@
             });
         });
     </script>
+<!-- Fullscreen 3D ASCII Matrix Tunnel Terminal Modal -->
+<div id="tunnel-terminal-modal" class="fixed inset-0 z-[100] hidden bg-black flex-col justify-between overflow-hidden select-none font-label-md">
+    <!-- Terminal Top Bar -->
+    <div class="terminal-header px-6 py-3 flex items-center justify-between border-b border-[#008F11] bg-[#001a00]/95 z-10">
+        <div class="flex items-center gap-3">
+            <div class="flex gap-1.5">
+                <div onclick="closeTunnelTerminal()" class="w-3 h-3 rounded-full bg-red-600 cursor-pointer hover:bg-red-400 transition-colors" title="Close Terminal"></div>
+                <div onclick="toggleTunnelShape()" class="w-3 h-3 rounded-full bg-yellow-500 cursor-pointer hover:bg-yellow-300 transition-colors" title="Switch Tunnel Geometry"></div>
+                <div onclick="toggleTunnelWarp()" class="w-3 h-3 rounded-full bg-green-500 cursor-pointer hover:bg-green-300 transition-colors" title="Toggle Warp Speed"></div>
+            </div>
+            <span class="text-xs md:text-sm font-bold tracking-widest text-[#00FF41] ml-2">
+                ROOT@NGONAROID:~$ ./matrix_tunnel_auth --3d-ascii --stream
+            </span>
+        </div>
+        <div class="flex items-center gap-4">
+            <span id="tunnel-telemetry" class="hidden sm:inline-block text-xs text-secondary/80 tracking-wider">DEPTH: 0.00m | FPS: 60</span>
+            <button onclick="toggleTunnelWarp()" id="warp-btn" class="border border-[#00FF41]/60 text-[#00FF41] hover:bg-[#00FF41] hover:text-black px-3 py-1 text-xs font-bold transition-all">
+                WARP: OFF
+            </button>
+            <button onclick="toggleTunnelShape()" id="shape-btn" class="hidden md:inline-block border border-[#00FF41]/60 text-[#00FF41] hover:bg-[#00FF41] hover:text-black px-3 py-1 text-xs font-bold transition-all">
+                GEOMETRY: OCTAGON
+            </button>
+            <button onclick="closeTunnelTerminal()" class="bg-[#00FF41] text-black px-3 py-1 text-xs font-bold hover:shadow-[0_0_12px_rgba(0,255,65,0.9)] transition-all">
+                [ESC] EXIT
+            </button>
+        </div>
+    </div>
+
+    <!-- 3D ASCII Viewport -->
+    <div id="tunnel-viewport" class="relative flex-grow w-full h-full flex items-center justify-center overflow-hidden bg-black">
+        <pre id="ascii-tunnel-screen" class="m-0 p-0 leading-[1.0] tracking-[0px] text-[#00FF41] font-mono text-[10px] sm:text-[12px] select-none pointer-events-none" style="text-shadow: 0 0 6px rgba(0, 255, 65, 0.65); font-family: 'JetBrains Mono', monospace;"></pre>
+
+        <!-- HUD Overlay -->
+        <div class="absolute top-4 left-6 pointer-events-none z-10 space-y-1 bg-black/70 border border-[#008F11]/70 p-3 backdrop-blur-sm max-w-md">
+            <div class="text-xs font-bold text-[#00FF41] flex items-center gap-2">
+                <span class="inline-block w-2 h-2 bg-[#00FF41] animate-ping"></span>
+                <span>NEURAL_TUNNEL_LINK // ESTABLISHED</span>
+            </div>
+            <div id="tunnel-boot-log" class="text-[11px] text-secondary/90 space-y-0.5 font-mono">
+                <p>&gt; AUTH_USER: IWAN_SAPUTRA (iwan@ngonaro.id)</p>
+                <p>&gt; RENDERING 3D ASCII VORTEX CORRIDOR...</p>
+                <p id="tunnel-status-line">&gt; MOVE CURSOR TO STEER // CLICK TO SURGE</p>
+            </div>
+        </div>
+
+        <!-- Center Crosshair HUD -->
+        <div class="absolute inset-0 pointer-events-none flex items-center justify-center opacity-30">
+            <div class="w-16 h-16 border border-[#00FF41]/50 flex items-center justify-center">
+                <div class="w-1 h-1 bg-[#00FF41]"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terminal Bottom Prompt Bar -->
+    <div class="px-6 py-2.5 bg-[#001200] border-t border-[#008F11] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#00FF41] z-10">
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+            <span class="text-secondary font-bold">SESSION://TUNNEL_01&gt;</span>
+            <span id="tunnel-command-ticker" class="text-on-surface-variant truncate">STREAMING_PACKETS [01001110 01000111 01001111 01001110]...</span>
+            <span class="cursor h-3.5 w-2"></span>
+        </div>
+        <div class="flex items-center gap-4 text-[11px] text-outline">
+            <span>[MOUSE] STEER_CAMERA</span>
+            <span>[SPACE / CLICK] HYPER_DRIVE</span>
+            <span>[ESC] TERMINATE</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    (() => {
+        const modal = document.getElementById('tunnel-terminal-modal');
+        const screen = document.getElementById('ascii-tunnel-screen');
+        const viewport = document.getElementById('tunnel-viewport');
+        const telemetry = document.getElementById('tunnel-telemetry');
+        const ticker = document.getElementById('tunnel-command-ticker');
+        const warpBtn = document.getElementById('warp-btn');
+        const shapeBtn = document.getElementById('shape-btn');
+
+        let animFrameId = null;
+        let isRunning = false;
+        let isWarp = false;
+        let isHoldBoost = false;
+        let tunnelMode = 0; // 0: Octagonal Matrix Corridor, 1: Cylindrical Vortex, 2: Rectangular Mainframe Vault
+        const modeNames = ['OCTAGON', 'VORTEX', 'VAULT'];
+
+        let cols = 120;
+        let rows = 50;
+        let distanceTravelled = 0;
+        let lastTime = performance.now();
+        let frameCount = 0;
+        let fps = 60;
+
+        // Mouse look target and smoothed position
+        let targetLookX = 0;
+        let targetLookY = 0;
+        let lookX = 0;
+        let lookY = 0;
+
+        // ASCII luminance ramp from deep dark center to bright near walls
+        const shadeRamp = '  ..::--==++**##%%@@';
+        const matrixGlyphs = '0123456789ABCDEFZ<>[]{}/\\|=+*#%&@$ngonaroid';
+
+        const statusMessages = [
+            'DECRYPTING_ISO_8583_FRAMES [MTI:0200 -> 0210]...',
+            'BYPASSING_FIREWALL_NODE_09 // LATENCY: 0.4ms',
+            'SYNCHRONIZING_NEURAL_PATHWAYS [OK]',
+            'INJECTING_ASCII_SHADER_PIPELINE [MATRIX_CORE]',
+            'TUNNEL_STABILITY: 99.98% // QUANTUM_LOCK: ACTIVE'
+        ];
+        let msgIdx = 0;
+
+        function computeGridSize() {
+            if (!viewport) return;
+            const rect = viewport.getBoundingClientRect();
+            const isSmall = window.innerWidth < 640;
+            const charW = isSmall ? 6.0 : 7.22;
+            const charH = isSmall ? 10.0 : 12.0;
+            cols = Math.max(60, Math.min(220, Math.floor(rect.width / charW)));
+            rows = Math.max(28, Math.min(110, Math.floor(rect.height / charH)));
+        }
+
+        function renderTunnelFrame(now) {
+            if (!isRunning) return;
+
+            frameCount++;
+            if (now - lastTime >= 500) {
+                fps = Math.round((frameCount * 1000) / (now - lastTime));
+                frameCount = 0;
+                lastTime = now;
+                if (telemetry) {
+                    telemetry.textContent = `DEPTH: ${distanceTravelled.toFixed(1)}m | GRID: ${cols}x${rows} | FPS: ${fps}`;
+                }
+            }
+
+            const speed = (isWarp || isHoldBoost) ? 0.16 : 0.055;
+            distanceTravelled += speed;
+            const t = distanceTravelled;
+
+            // Smooth camera steering
+            lookX += (targetLookX - lookX) * 0.08;
+            lookY += (targetLookY - lookY) * 0.08;
+
+            // Organic tunnel curve path
+            const camX = Math.sin(t * 0.45) * 0.22 + lookX * 0.55;
+            const camY = Math.cos(t * 0.32) * 0.16 + lookY * 0.45;
+
+            const halfCols = cols * 0.5;
+            const halfRows = rows * 0.5;
+            const invCols = 1 / halfCols;
+            const invRows = 1 / halfRows;
+            const aspect = (cols / rows) * 0.52; // Compensate character height/width ratio
+
+            let output = '';
+
+            for (let y = 0; y < rows; y++) {
+                const ny = (y - halfRows) * invRows;
+                let rowStr = '';
+
+                for (let x = 0; x < cols; x++) {
+                    const nx = (x - halfCols) * invCols * aspect;
+
+                    // Shift vanishing point by camera curve & mouse steering
+                    const dx = nx - camX + Math.sin(t * 0.8) * 0.05;
+                    const dy = ny - camY + Math.cos(t * 0.6) * 0.04;
+
+                    // Compute radius based on selected 3D tunnel geometry
+                    let r;
+                    const adx = Math.abs(dx);
+                    const ady = Math.abs(dy);
+                    if (tunnelMode === 0) {
+                        // Octagonal 3D corridor
+                        r = Math.max(adx, ady, (adx + ady) * 0.7071);
+                    } else if (tunnelMode === 1) {
+                        // Cylindrical vortex
+                        r = Math.sqrt(dx * dx + dy * dy);
+                    } else {
+                        // Rectangular mainframe vault
+                        r = Math.max(adx, ady);
+                    }
+
+                    if (r < 0.028) {
+                        // Deep vanishing point core
+                        rowStr += (r < 0.012) ? '+' : '.';
+                        continue;
+                    }
+
+                    // 3D perspective depth (z) and tunnel wall angle (theta)
+                    const depth = 1.0 / r;
+                    const z = depth + t * 6.0;
+                    const twist = (tunnelMode === 1) ? (depth * 0.18 + t * 0.4) : (Math.sin(t * 0.25) * 0.15);
+                    const angle = Math.atan2(dy, dx) + twist;
+
+                    // Normalize angle to [0, 1)
+                    const u = ((angle / (Math.PI * 2)) % 1 + 1) % 1;
+
+                    // Structural 3D tunnel rings & longitudinal data rails
+                    const ringPhase = z % 2.5;
+                    const isRing = ringPhase < 0.26;
+                    const railPhase = (u * 16) % 1;
+                    const isRail = railPhase < 0.11;
+
+                    // Visibility / distance fog (0 near vanishing point -> 1 near viewer)
+                    const brightness = Math.min(1, Math.max(0, (r - 0.025) * 1.15));
+
+                    let ch = ' ';
+                    if (isRing && isRail) {
+                        // Tunnel rib intersection node
+                        ch = brightness > 0.6 ? '@' : (brightness > 0.3 ? '#' : '+');
+                    } else if (isRing) {
+                        // Depth cross-section ring
+                        if (adx > ady * 1.5) {
+                            ch = brightness > 0.5 ? '|' : ':';
+                        } else if (ady > adx * 1.5) {
+                            ch = brightness > 0.5 ? '=' : '-';
+                        } else {
+                            ch = (dx * dy > 0) ? '\\' : '/';
+                        }
+                    } else if (isRail) {
+                        // Perspective longitudinal rail
+                        const streamIdx = Math.floor(z * 1.5 + u * 23) % matrixGlyphs.length;
+                        ch = brightness > 0.45 ? matrixGlyphs.charAt(streamIdx) : ':';
+                    } else {
+                        // Matrix code streams flowing along the 3D tunnel walls
+                        const lane = Math.floor(u * 32);
+                        const laneSpeed = 1.2 + (lane % 5) * 0.45;
+                        const cellZ = Math.floor(z * laneSpeed + lane * 7.3);
+                        const packetWave = Math.sin(cellZ * 0.45 + lane * 1.7);
+
+                        if (packetWave > 0.35) {
+                            const glyphIdx = Math.abs((cellZ * 13 + lane * 31) % matrixGlyphs.length);
+                            if (brightness > 0.65) {
+                                ch = matrixGlyphs.charAt(glyphIdx);
+                            } else if (brightness > 0.3) {
+                                const rampIdx = Math.min(shadeRamp.length - 1, Math.floor(brightness * shadeRamp.length));
+                                ch = shadeRamp.charAt(rampIdx);
+                            } else {
+                                ch = '.';
+                            }
+                        } else {
+                            // Subtle ambient wall texture
+                            const rampIdx = Math.floor(brightness * 6);
+                            ch = shadeRamp.charAt(Math.min(shadeRamp.length - 1, rampIdx));
+                        }
+                    }
+
+                    rowStr += ch;
+                }
+                output += rowStr + '\n';
+            }
+
+            screen.textContent = output;
+            animFrameId = requestAnimationFrame(renderTunnelFrame);
+        }
+
+        window.openTunnelTerminal = function () {
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            computeGridSize();
+            if (!isRunning) {
+                isRunning = true;
+                lastTime = performance.now();
+                frameCount = 0;
+                animFrameId = requestAnimationFrame(renderTunnelFrame);
+            }
+        };
+
+        window.closeTunnelTerminal = function () {
+            if (!modal) return;
+            isRunning = false;
+            if (animFrameId) {
+                cancelAnimationFrame(animFrameId);
+                animFrameId = null;
+            }
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        };
+
+        window.toggleTunnelWarp = function () {
+            isWarp = !isWarp;
+            if (warpBtn) {
+                warpBtn.textContent = isWarp ? 'WARP: ON' : 'WARP: OFF';
+                warpBtn.classList.toggle('bg-[#00FF41]', isWarp);
+                warpBtn.classList.toggle('text-black', isWarp);
+            }
+        };
+
+        window.toggleTunnelShape = function () {
+            tunnelMode = (tunnelMode + 1) % modeNames.length;
+            if (shapeBtn) {
+                shapeBtn.textContent = 'GEOMETRY: ' + modeNames[tunnelMode];
+            }
+        };
+
+        // Mouse steering inside the tunnel
+        window.addEventListener('mousemove', (e) => {
+            if (!isRunning) return;
+            targetLookX = (e.clientX / window.innerWidth - 0.5) * 2;
+            targetLookY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        if (viewport) {
+            viewport.addEventListener('mousedown', () => { isHoldBoost = true; });
+            window.addEventListener('mouseup', () => { isHoldBoost = false; });
+        }
+
+        window.addEventListener('resize', () => {
+            if (isRunning) computeGridSize();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (!isRunning) return;
+            if (e.key === 'Escape') {
+                window.closeTunnelTerminal();
+            } else if (e.code === 'Space') {
+                e.preventDefault();
+                window.toggleTunnelWarp();
+            }
+        });
+
+        // Cycle terminal ticker messages
+        setInterval(() => {
+            if (!isRunning || !ticker) return;
+            msgIdx = (msgIdx + 1) % statusMessages.length;
+            ticker.textContent = statusMessages[msgIdx];
+        }, 2800);
+    })();
+</script>
 </body></html>
