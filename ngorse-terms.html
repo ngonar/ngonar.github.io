@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Terms of Service - Ngorse | NGONAROID</title>
+    <meta name="description" content="Terms of Service for Ngorse - Morse Code Android Application."/>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#007117",
+                    "outline-variant": "#3b4b37",
+                    "tertiary": "#edffe2",
+                    "on-primary-fixed": "#002203",
+                    "primary": "#ebffe2",
+                    "on-secondary-fixed-variant": "#005306",
+                    "outline": "#84967e",
+                    "on-tertiary-container": "#366d2c",
+                    "background": "#131313",
+                    "on-error": "#690005",
+                    "error-container": "#93000a",
+                    "on-background": "#e2e2e2",
+                    "surface-variant": "#353535",
+                    "on-error-container": "#ffdad6",
+                    "surface-bright": "#393939",
+                    "surface-container": "#1f1f1f",
+                    "inverse-primary": "#006e16",
+                    "on-tertiary-fixed": "#002200",
+                    "secondary-fixed": "#85fd75",
+                    "tertiary-container": "#afed9d",
+                    "surface-container-low": "#1b1b1b",
+                    "on-secondary": "#003a03",
+                    "on-secondary-container": "#003202",
+                    "tertiary-fixed": "#b5f3a2",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-fixed-variant": "#1b5114",
+                    "surface-container-highest": "#353535",
+                    "surface-dim": "#131313",
+                    "tertiary-fixed-dim": "#99d688",
+                    "secondary-container": "#2ca62a",
+                    "on-primary": "#003907",
+                    "primary-fixed-dim": "#00e639",
+                    "surface": "#131313",
+                    "inverse-surface": "#e2e2e2",
+                    "primary-fixed": "#72ff70",
+                    "on-secondary-fixed": "#002201",
+                    "surface-tint": "#00e639",
+                    "on-primary-fixed-variant": "#00530e",
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary-fixed-dim": "#69df5c",
+                    "on-tertiary": "#003a00",
+                    "secondary": "#69df5c",
+                    "inverse-on-surface": "#303030",
+                    "on-surface": "#e2e2e2",
+                    "on-surface-variant": "#b9ccb2",
+                    "error": "#ffb4ab",
+                    "primary-container": "#00ff41"
+            },
+            "fontFamily": {
+                    "mono": ["JetBrains Mono", "monospace"],
+                    "sans": ["Inter", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+        body {
+            background-color: #000000;
+            overflow-x: hidden;
+            color: #00FF41;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 9999;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* Digital Rain Canvas */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.12;
+        }
+
+        .terminal-window {
+            border: 1px solid #008F11;
+            background-color: rgba(5, 12, 5, 0.92);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.15);
+        }
+
+        .terminal-header {
+            background-color: #003B00;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #00FF41;
+            border-bottom: 1px solid #008F11;
+        }
+
+        .glitch-text {
+            text-shadow: 0 0 8px rgba(0, 255, 65, 0.8);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            color: #00FF41;
+            vertical-align: middle;
+        }
+
+        .policy-section h2 {
+            font-family: 'JetBrains Mono', monospace;
+            color: #00FF41;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px dashed #3b4b37;
+            padding-bottom: 0.5rem;
+        }
+
+        .policy-section p, .policy-section ul {
+            color: #b9ccb2;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .policy-section ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .policy-section ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .policy-section ul li::before {
+            content: ">";
+            position: absolute;
+            left: 0;
+            color: #00FF41;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background-color: rgba(0, 59, 0, 0.4);
+            border-left: 3px solid #00FF41;
+            padding: 1rem 1.25rem;
+            margin: 1.25rem 0;
+            border-radius: 0px;
+        }
+    </style>
+</head>
+<body class="dark selection:bg-on-primary-container selection:text-white min-h-screen flex flex-col justify-between">
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-12 py-4 bg-black/85 border-b border-outline-variant backdrop-blur-md">
+        <a href="index.html" class="flex items-center gap-2 group">
+            <span class="material-symbols-outlined group-hover:translate-x-[-2px] transition-transform">arrow_back</span>
+            <span class="font-mono text-lg font-bold text-secondary tracking-tighter drop-shadow-[0_0_8px_rgba(105,223,92,0.8)]">NGONAROID</span>
+        </a>
+        <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-outline uppercase hidden sm:inline-block">APP_ID: NGORSE</span>
+            <a href="https://ngonar.com" class="border border-secondary/50 text-secondary hover:border-secondary hover:bg-secondary/10 px-3 py-1 font-mono text-xs transition-all">HOME</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="pt-24 pb-16 px-4 md:px-8 max-w-4xl mx-auto w-full flex-grow">
+        <!-- Terminal Window Card -->
+        <div class="terminal-window my-6">
+            <!-- Window Header -->
+            <div class="terminal-header">
+                <div class="flex items-center gap-2">
+                    <div class="flex gap-1.5">
+                        <div class="w-2.5 h-2.5 rounded-full bg-red-600/80"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-yellow-600/80"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-green-600/80"></div>
+                    </div>
+                    <span class="ml-2">NGORSE // TERMS_OF_SERVICE.md</span>
+                </div>
+                <div class="text-outline text-[11px]">STATUS: 200_OK</div>
+            </div>
+
+            <!-- Terms Body -->
+            <div class="p-6 md:p-10 policy-section">
+                <!-- Header Title Section -->
+                <div class="mb-8 border-b border-outline-variant/60 pb-6">
+                    <div class="flex flex-wrap items-center gap-3 mb-3">
+                        <span class="bg-primary-container text-black font-mono font-bold text-xs px-2.5 py-0.5 uppercase tracking-wider">OFFICIAL TERMS</span>
+                        <span class="font-mono text-xs text-outline">App Name: <strong class="text-secondary">Ngorse</strong></span>
+                        <span class="font-mono text-xs text-outline">Target Platform: <strong class="text-secondary">Android</strong></span>
+                    </div>
+                    <h1 class="font-mono text-3xl md:text-4xl font-extrabold text-primary-container tracking-tight glitch-text mb-3">
+                        TERMS OF SERVICE
+                    </h1>
+                    <p class="font-mono text-xs text-outline">
+                        Effective Date: December 8, 2026 &nbsp;|&nbsp; Last Updated: December 8, 2026 &nbsp;|&nbsp; Document URI: <a href="https://ngonar.com/ngorse-terms.html" class="underline text-secondary hover:text-primary">https://ngonar.com/ngorse-terms.html</a>
+                    </p>
+                </div>
+
+                <!-- Highlight Banner -->
+                <div class="highlight-box font-mono text-sm">
+                    <div class="flex items-center gap-2 font-bold text-secondary mb-1">
+                        <span class="material-symbols-outlined text-sm">emergency</span>
+                        <span>NOT AN EMERGENCY SERVICE</span>
+                    </div>
+                    <p class="text-on-surface-variant text-xs md:text-sm m-0">
+                        <strong>Ngorse</strong> does not contact emergency services and is not guaranteed to work when you need it. In an emergency, always call your local emergency number first.
+                    </p>
+                </div>
+
+                <!-- 1. Acceptance -->
+                <h2><span class="material-symbols-outlined text-base">terminal</span> 1. Acceptance of These Terms</h2>
+                <p>
+                    These Terms of Service ("Terms") apply to your use of <strong>Ngorse</strong> (the "App"), an Android Morse code application published by NGONAROID. By installing or using the App, you agree to these Terms. If you do not agree, please do not use the App.
+                </p>
+
+                <!-- 2. The App -->
+                <h2><span class="material-symbols-outlined text-base">settings_input_antenna</span> 2. What the App Does</h2>
+                <p>
+                    The App converts text to Morse code and sends it using the flashlight, a screen flash, sound, and vibration. It can also receive Morse code from a blinking light through the camera, provides an SOS beacon, and includes a Morse code dictionary. The App is free, works offline, and does not require an account.
+                </p>
+
+                <!-- 3. License -->
+                <h2><span class="material-symbols-outlined text-base">key</span> 3. License</h2>
+                <p>
+                    We grant you a personal, non-exclusive, non-transferable, revocable license to install and use the App on Android devices you own or control, for lawful purposes and in line with these Terms.
+                </p>
+                <p>You agree not to:</p>
+                <ul>
+                    <li>Sell, rent, or redistribute the App, or publish modified copies of it, except as permitted by law.</li>
+                    <li>Use the App to break any law, to disturb or endanger other people, or to interfere with aircraft, vehicles, vessels, or official signaling.</li>
+                    <li>Send false distress signals. Misusing the SOS signal can put people in danger and may be illegal where you are.</li>
+                </ul>
+
+                <!-- 4. Emergency Use -->
+                <h2><span class="material-symbols-outlined text-base">sos</span> 4. Emergency Features</h2>
+                <p>
+                    The SOS beacon and the other transmit modes are signaling aids only. They do not call or notify emergency services, and they do not share your location.
+                </p>
+                <ul>
+                    <li>Whether a signal is seen, heard, or understood depends on distance, weather, light conditions, battery level, and your device's hardware.</li>
+                    <li>Continuous flashlight and screen use drains the battery quickly and can make the device hot.</li>
+                    <li>Do not rely on the App as your only way to get help. Use official emergency numbers and equipment wherever they are available.</li>
+                </ul>
+
+                <!-- 5. Receiver Accuracy -->
+                <h2><span class="material-symbols-outlined text-base">visibility</span> 5. Accuracy of Decoded Messages</h2>
+                <p>
+                    The receiver decodes Morse code automatically from what the camera sees. Results can be wrong or incomplete, for example because of camera shake, other lights, or irregular sending speed. Check important messages yourself before acting on them.
+                </p>
+
+                <!-- 6. Health & Safety -->
+                <h2><span class="material-symbols-outlined text-base">health_and_safety</span> 6. Health & Safety</h2>
+                <p>
+                    The App can produce rapidly flashing light. If you or people around you have photosensitive epilepsy or are sensitive to flashing light, do not use the flashlight or screen-flash modes. Do not shine the flashlight into anyone's eyes.
+                </p>
+
+                <!-- 7. Privacy -->
+                <h2><span class="material-symbols-outlined text-base">shield</span> 7. Privacy</h2>
+                <p>
+                    The App does not collect personal data. Camera frames are analyzed on your device only and never saved or uploaded. Details are in our <a href="ngorse-privacy.html" class="text-secondary hover:underline">Privacy Policy</a>.
+                </p>
+
+                <!-- 8. Disclaimer -->
+                <h2><span class="material-symbols-outlined text-base">warning</span> 8. Disclaimer of Warranties</h2>
+                <p>
+                    The App is provided <strong>"as is" and "as available"</strong>, without warranties of any kind, express or implied, including fitness for a particular purpose and non-infringement. We do not promise that the App will be error-free, uninterrupted, or work on every device.
+                </p>
+
+                <!-- 9. Liability -->
+                <h2><span class="material-symbols-outlined text-base">gavel</span> 9. Limitation of Liability</h2>
+                <p>
+                    To the fullest extent permitted by law, NGONAROID is not liable for any indirect, incidental, special, or consequential damages, or for any loss or harm arising from your use of, or inability to use, the App. This includes any failure of a signal to be sent, seen, or decoded. Nothing in these Terms limits liability that cannot be limited under applicable law.
+                </p>
+
+                <!-- 10. Changes -->
+                <h2><span class="material-symbols-outlined text-base">update</span> 10. Changes to the App and These Terms</h2>
+                <p>
+                    We may update, change, or stop offering the App at any time. We may also update these Terms. Changes are published on this page with a new effective date. Continuing to use the App after a change means you accept the updated Terms.
+                </p>
+                <p class="font-mono text-xs text-outline">
+                    Current Version Canonical URL: <a href="https://ngonar.com/ngorse-terms.html" class="text-secondary hover:underline">https://ngonar.com/ngorse-terms.html</a>
+                </p>
+
+                <!-- 11. Contact Information -->
+                <h2><span class="material-symbols-outlined text-base">mail</span> 11. Contact Us</h2>
+                <p>
+                    If you have any questions about these Terms or <strong>Ngorse</strong>, please contact us:
+                </p>
+                <div class="border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs space-y-1">
+                    <p class="text-secondary"><strong>Developer / Organization:</strong> NGONAROID</p>
+                    <p class="text-on-surface-variant"><strong>Contact Person:</strong> Iwan Saputra</p>
+                    <p class="text-on-surface-variant"><strong>Email:</strong> <a href="mailto:iwan@ngonaro.id" class="text-secondary hover:underline">iwan@ngonaro.id</a></p>
+                    <p class="text-on-surface-variant"><strong>Website:</strong> <a href="https://ngonar.com" class="text-secondary hover:underline">https://ngonar.com</a></p>
+                    <p class="text-on-surface-variant"><strong>App:</strong> Ngorse (Android)</p>
+                    <p class="text-on-surface-variant"><strong>Terms of Service URL:</strong> <a href="https://ngonar.com/ngorse-terms.html" class="text-secondary hover:underline">https://ngonar.com/ngorse-terms.html</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-8 px-6 md:px-12 bg-surface-container-lowest border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex flex-col items-center md:items-start gap-1">
+            <span class="font-mono text-sm font-bold text-secondary">NGONAROID</span>
+            <p class="font-mono text-[11px] text-outline uppercase tracking-wider">SYSTEM_USER@NGONAROID:~$ NGORSE_TERMS_VERIFIED</p>
+        </div>
+        <div class="flex items-center gap-6">
+            <a class="font-mono text-xs text-outline hover:text-primary transition-colors uppercase tracking-tighter" href="index.html">INDEX</a>
+            <a class="font-mono text-xs text-outline hover:text-primary transition-colors uppercase tracking-tighter" href="https://ngonar.com/ngorse-privacy.html">PRIVACY_POLICY</a>
+            <a class="font-mono text-xs text-outline hover:text-primary transition-colors uppercase tracking-tighter" href="https://ngonar.com/ngorse-terms.html">TERMS_OF_SERVICE</a>
+            <a class="font-mono text-xs text-outline hover:text-primary transition-colors uppercase tracking-tighter" href="https://github.com/ngonar" target="_blank">GITHUB</a>
+        </div>
+    </footer>
+
+    <!-- Matrix Background Script -->
+    <script>
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        const alphabet = katakana + latin;
+
+        const fontSize = 16;
+        const columns = Math.floor(canvas.width / fontSize);
+
+        const rainDrops = [];
+        for (let x = 0; x < columns; x++) {
+            rainDrops[x] = Math.floor(Math.random() * -50);
+        }
+
+        const draw = () => {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px JetBrains Mono';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+
+        setInterval(draw, 33);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
