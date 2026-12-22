@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Terms of Service - KadenK | NGONAROID</title>
+    <meta name="description" content="Terms of Service for KadenK - offline motorcycle voice intercom for Android."/>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#007117",
+                    "outline-variant": "#3b4b37",
+                    "tertiary": "#edffe2",
+                    "on-primary-fixed": "#002203",
+                    "primary": "#ebffe2",
+                    "on-secondary-fixed-variant": "#005306",
+                    "outline": "#84967e",
+                    "on-tertiary-container": "#366d2c",
+                    "background": "#131313",
+                    "on-error": "#690005",
+                    "error-container": "#93000a",
+                    "on-background": "#e2e2e2",
+                    "surface-variant": "#353535",
+                    "on-error-container": "#ffdad6",
+                    "surface-bright": "#393939",
+                    "surface-container": "#1f1f1f",
+                    "inverse-primary": "#006e16",
+                    "on-tertiary-fixed": "#002200",
+                    "secondary-fixed": "#85fd75",
+                    "tertiary-container": "#afed9d",
+                    "surface-container-low": "#1b1b1b",
+                    "on-secondary": "#003a03",
+                    "on-secondary-container": "#003202",
+                    "tertiary-fixed": "#b5f3a2",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-fixed-variant": "#1b5114",
+                    "surface-container-highest": "#353535",
+                    "surface-dim": "#131313",
+                    "tertiary-fixed-dim": "#99d688",
+                    "secondary-container": "#2ca62a",
+                    "on-primary": "#003907",
+                    "primary-fixed-dim": "#00e639",
+                    "surface": "#131313",
+                    "inverse-surface": "#e2e2e2",
+                    "primary-fixed": "#72ff70",
+                    "on-secondary-fixed": "#002201",
+                    "surface-tint": "#00e639",
+                    "on-primary-fixed-variant": "#00530e",
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary-fixed-dim": "#69df5c",
+                    "on-tertiary": "#003a00",
+                    "secondary": "#69df5c",
+                    "inverse-on-surface": "#303030",
+                    "on-surface": "#e2e2e2",
+                    "on-surface-variant": "#b9ccb2",
+                    "error": "#ffb4ab",
+                    "primary-container": "#00ff41"
+            },
+            "fontFamily": {
+                    "mono": ["JetBrains Mono", "monospace"],
+                    "sans": ["Inter", "sans-serif"]
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+        body {
+            background-color: #000000;
+            overflow-x: hidden;
+            color: #00FF41;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 9999;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* Digital Rain Canvas */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.12;
+        }
+
+        .terminal-window {
+            border: 1px solid #008F11;
+            background-color: rgba(5, 12, 5, 0.92);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.15);
+        }
+
+        .terminal-header {
+            background-color: #003B00;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            color: #00FF41;
+            border-bottom: 1px solid #008F11;
+        }
+
+        .glitch-text {
+            text-shadow: 0 0 8px rgba(0, 255, 65, 0.8);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            color: #00FF41;
+            vertical-align: middle;
+        }
+
+        .policy-section h2 {
+            font-family: 'JetBrains Mono', monospace;
+            color: #00FF41;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px dashed #3b4b37;
+            padding-bottom: 0.5rem;
+        }
+
+        .policy-section p, .policy-section ul {
+            color: #b9ccb2;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .policy-section ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .policy-section ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .policy-section ul li::before {
+            content: ">";
+            position: absolute;
+            left: 0;
+            color: #00FF41;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background-color: rgba(0, 59, 0, 0.4);
+            border-left: 3px solid #00FF41;
+            padding: 1rem 1.25rem;
+            margin: 1.25rem 0;
+            border-radius: 0px;
+        }
+    </style>
+</head>
+<body class="dark selection:bg-on-primary-container selection:text-white min-h-screen flex flex-col justify-between">
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 w-full z-50 flex justify-between items-center px-6 md:px-12 py-4 bg-black/85 border-b border-outline-variant backdrop-blur-md">
+        <a href="index.html" class="flex items-center gap-2 group">
+            <span class="material-symbols-outlined group-hover:translate-x-[-2px] transition-transform">arrow_back</span>
+            <span class="font-mono text-lg font-bold text-secondary tracking-tighter drop-shadow-[0_0_8px_rgba(105,223,92,0.8)]">NGONAROID</span>
+        </a>
+        <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-outline uppercase hidden sm:inline-block">APP_ID: KADENK</span>
+            <a href="https://ngonar.com" class="border border-secondary/50 text-secondary hover:border-secondary hover:bg-secondary/10 px-3 py-1 font-mono text-xs transition-all">HOME</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="pt-24 pb-16 px-4 md:px-8 max-w-4xl mx-auto w-full flex-grow">
+        <!-- Terminal Window Card -->
+        <div class="terminal-window my-6">
+            <!-- Window Header -->
+            <div class="terminal-header">
+                <div class="flex items-center gap-2">
+                    <div class="flex gap-1.5">
+                        <div class="w-2.5 h-2.5 rounded-full bg-red-600/80"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-yellow-600/80"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-green-600/80"></div>
+                    </div>
+                    <span class="ml-2">KADENK // TERMS_OF_SERVICE.md</span>
+                </div>
+                <div class="text-outline text-[11px]">STATUS: 200_OK</div>
+            </div>
+
+            <!-- Terms Body -->
+            <div class="p-6 md:p-10 policy-section">
+                <!-- Header Title Section -->
+                <div class="mb-8 border-b border-outline-variant/60 pb-6">
+                    <div class="flex flex-wrap items-center gap-3 mb-3">
+                        <span class="bg-primary-container text-black font-mono font-bold text-xs px-2.5 py-0.5 uppercase tracking-wider">OFFICIAL TERMS</span>
+                        <span class="font-mono text-xs text-outline">App Name: <strong class="text-secondary">KadenK</strong></span>
+                        <span class="font-mono text-xs text-outline">Target Platform: <strong class="text-secondary">Android</strong></span>
+                    </div>
+                    <h1 class="font-mono text-3xl md:text-4xl font-extrabold text-primary-container tracking-tight glitch-text mb-3">
+                        TERMS OF SERVICE
+                    </h1>
+                    <p class="font-mono text-xs text-outline">
+                        Effective Date: December 22, 2026 &nbsp;|&nbsp; Last Updated: December 22, 2026 &nbsp;|&nbsp; Document URI: <a href="https://ngonar.com/kadenk-terms.html" class="underline text-secondary hover:text-primary">https://ngonar.com/kadenk-terms.html</a>
+                    </p>
+                </div>
+
+                <!-- Highlight Banner -->
+                <div class="highlight-box font-mono text-sm">
+                    <div class="flex items-center gap-2 font-bold text-secondary mb-1">
+                        <span class="material-symbols-outlined text-sm">two_wheeler</span>
+                        <span>EYES ON THE ROAD</span>
+                    </div>
+                    <p class="text-on-surface-variant text-xs md:text-sm m-0">
+                        Set up <strong>KadenK</strong> before you ride. Never look at or handle your phone while riding, keep the volume low enough to hear traffic, and follow the traffic laws where you ride. Stop safely before touching the phone.
+                    </p>
+                </div>
+
+                <!-- 1. Acceptance -->
+                <h2><span class="material-symbols-outlined text-base">terminal</span> 1. Acceptance of These Terms</h2>
+                <p>
+                    These Terms of Service ("Terms") apply to your use of <strong>KadenK</strong> (the "App"), an Android voice intercom for motorcycle riders and passengers published by NGONAROID. By installing or using the App, you agree to these Terms. If you do not agree, please do not use the App.
+                </p>
+
+                <!-- 2. The App -->
+                <h2><span class="material-symbols-outlined text-base">graphic_eq</span> 2. What the App Does</h2>
+                <p>
+                    The App lets a group of riders talk to each other by voice. Phones connect directly to each other over Bluetooth or Wi-Fi, without internet or servers, and each phone passes voice on for the others. A group is created by one rider and joined by scanning its invite QR code or entering its invite code. The App includes voice-activated, open and push-to-talk modes, a group map, and an SOS alert to the group. The App is free, works offline, and does not require an account.
+                </p>
+
+                <!-- 3. License -->
+                <h2><span class="material-symbols-outlined text-base">key</span> 3. License &amp; Acceptable Use</h2>
+                <p>
+                    We grant you a personal, non-exclusive, non-transferable, revocable license to install and use the App on Android devices you own or control, for lawful purposes and in line with these Terms.
+                </p>
+                <p>You agree not to:</p>
+                <ul>
+                    <li>Sell, rent, or redistribute the App, or publish modified copies of it, except as permitted by law.</li>
+                    <li>Use the App to harass, threaten, insult, or deceive other people, or to say anything illegal, for example hate speech or threats of violence.</li>
+                    <li>Record, or let others listen to, a group's conversation without the group's knowledge, or join a group you were not invited to.</li>
+                    <li>Use false SOS alerts, or use the App to disrupt other people's communication.</li>
+                </ul>
+                <p>
+                    You are responsible for what you say in a group. Because the App has no servers, we cannot see, hear, moderate, or remove anything said in a group.
+                </p>
+
+                <!-- 4. Riding Safety -->
+                <h2><span class="material-symbols-outlined text-base">health_and_safety</span> 4. Riding Safety</h2>
+                <ul>
+                    <li>Your safety and the safety of others on the road always come first. Do not let the App distract you.</li>
+                    <li>Create or join the group, choose your talk mode and set the volume <strong>before</strong> you ride. If you need to change something, stop in a safe place first.</li>
+                    <li>Keep the volume at a level where you can still hear traffic, horns and sirens.</li>
+                    <li>Follow the laws where you ride about using phones and headsets on a motorcycle. Some places restrict or forbid them. It is your responsibility to know and follow these rules.</li>
+                    <li>Voice can be delayed, cut off, or lost (see section 6). Never rely on the App for instructions you need to ride safely, such as warnings about hazards or directions at speed. Use hand signals and keep a safe distance as you would without it.</li>
+                </ul>
+
+                <!-- 5. SOS -->
+                <h2><span class="material-symbols-outlined text-base">sos</span> 5. SOS Is Not an Emergency Service</h2>
+                <p>
+                    The SOS feature only alerts the phones in your group that are connected and within radio range at that moment. It does not contact the police, an ambulance or any emergency service, does not send your location, and may not reach anyone. In an emergency, call your local emergency number. Do not rely on the App in situations where someone's life or health depends on being heard.
+                </p>
+
+                <!-- 6. Connection -->
+                <h2><span class="material-symbols-outlined text-base">wifi_tethering</span> 6. Connection, Audio &amp; Compatibility</h2>
+                <p>
+                    Phones connect directly, so each rider must stay within radio range of at least one other rider in the group. Range and audio quality depend on the phones, Bluetooth and Wi-Fi conditions, distance, obstacles, speed, wind noise and the headset you use. Some phone brands stop apps running in the background unless battery optimisation is turned off for them. The App uses battery and can make the phone warm on long rides. We do not guarantee that the App works with every phone, headset or situation.
+                </p>
+
+                <!-- 7. Groups -->
+                <h2><span class="material-symbols-outlined text-base">lock</span> 7. Group Invites &amp; Security</h2>
+                <p>
+                    A group's invite QR code and invite code contain the key that encrypts the group's voice. Anyone who has the invite can join the group and hear it. Share invites only with people you ride with. If an invite reaches someone it should not, create a new group and share its invite again with your riders.
+                </p>
+
+                <!-- 8. Privacy -->
+                <h2><span class="material-symbols-outlined text-base">shield</span> 8. Privacy</h2>
+                <p>
+                    The App does not collect personal data and does not use the internet. Your voice goes only to the phones in your group, encrypted, and is never recorded. Details are in our <a href="kadenk-privacy.html" class="text-secondary hover:underline">Privacy Policy</a>.
+                </p>
+
+                <!-- 9. Disclaimer -->
+                <h2><span class="material-symbols-outlined text-base">warning</span> 9. Disclaimer of Warranties</h2>
+                <p>
+                    The App is provided <strong>"as is" and "as available"</strong>, without warranties of any kind, express or implied, including fitness for a particular purpose and non-infringement. We do not promise that the App will be error-free, uninterrupted, or work on every device, or that voice or SOS alerts will always be delivered.
+                </p>
+
+                <!-- 10. Liability -->
+                <h2><span class="material-symbols-outlined text-base">gavel</span> 10. Limitation of Liability</h2>
+                <p>
+                    To the fullest extent permitted by law, NGONAROID is not liable for any indirect, incidental, special, or consequential damages, or for any loss or harm arising from your use of, or inability to use, the App. This includes accidents, injury or damage while riding, messages or SOS alerts that are delayed or not delivered, and anything said by other users. Nothing in these Terms limits liability that cannot be limited under applicable law.
+                </p>
+
+                <!-- 11. Changes -->
+                <h2><span class="material-symbols-outlined text-base">update</span> 11. Changes to the App and These Terms</h2>
+                <p>
+                    We may update, change, or stop offering the App at any time. We may also update these Terms. Changes are published on this page with a new effective date. Continuing to use the App after a change means you accept the updated Terms.
+                </p>
+                <p class="font-mono text-xs text-outline">
+                    Current Version Canonical URL: <a href="https://ngonar.com/kadenk-terms.html" class="text-secondary hover:underline">https://ngonar.com/kadenk-terms.html</a>
+                </p>
+
+                <!-- 12. Contact Information -->
+                <h2><span class="material-symbols-outlined text-base">mail</span> 12. Contact Us</h2>
+                <p>
+                    If you have any questions about these Terms or <strong>KadenK</strong>, or want to report misuse of the App, please contact us:
+                </p>
+                <div class="border border-outline-variant bg-surface-container-lowest p-4 font-mono text-xs space-y-1">
+                    <p class="text-secondary"><strong>Developer / Organization:</strong> NGONAROID</p>
+                    <p class="text-on-surface-variant"><strong>Contact Person:</strong> Iwan Saputra</p>
+                    <p class="text-on-surface-variant"><strong>Email:</strong> <a href="mailto:iwan@ngonaro.id" class="text-secondary hover:underline">iwan@ngonaro.id</a></p>
+                    <p class="text-on-surface-variant"><strong>Website:</strong> <a href="https://ngonar.com" class="text-secondary hover:underline">https://ngonar.com</a></p>
+                    <p class="text-on-surface-variant"><strong>App:</strong> KadenK (Android)</p>
+                    <p class="text-on-surface-variant"><strong>Terms of Service URL:</strong> <a href="https://ngonar.com/kadenk-terms.html" class="text-secondary hover:underline">https://ngonar.com/kadenk-terms.html</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-8 px-6 md:px-12 bg-surface-container-lowest border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex flex-col items-center md:items-start gap-1">
+            <span class="font-mono text-sm font-bold text-secondary">NGONAROID</span>
+            <p class="font-mono text-[11px] text-outline uppercase tracking-wider">SYSTEM_USER@NGONAROID:~$ KADENK_TERMS_VERIFIED</p>
+        </div>
+        <div class="flex items-center gap-6">
+            <a class="font-mono text-xs text-outline hover:text-primary transition-colors uppercase tracking-tighter" href="index.html">INDEX</a>
+            <a class="font-mono text-xs text-outline hover:text-primary transition-colors uppercase tracking-tighter" href="https://ngonar.com/kadenk-privacy.html">PRIVACY_POLICY</a>
+            <a class="font-mono text-xs text-outline hover:text-primary transition-colors uppercase tracking-tighter" href="https://ngonar.com/kadenk-terms.html">TERMS_OF_SERVICE</a>
+            <a class="font-mono text-xs text-outline hover:text-primary transition-colors uppercase tracking-tighter" href="https://github.com/ngonar" target="_blank">GITHUB</a>
+        </div>
+    </footer>
+
+    <!-- Matrix Background Script -->
+    <script>
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        const alphabet = katakana + latin;
+
+        const fontSize = 16;
+        const columns = Math.floor(canvas.width / fontSize);
+
+        const rainDrops = [];
+        for (let x = 0; x < columns; x++) {
+            rainDrops[x] = Math.floor(Math.random() * -50);
+        }
+
+        const draw = () => {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px JetBrains Mono';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+
+        setInterval(draw, 33);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
